@@ -87,4 +87,32 @@ class EstadiaTest {
 
 		assertThrows(IllegalStateException.class, () -> estadia.cerrar(ENTRADA.plusMinutes(20), null));
 	}
+
+	@Test
+	void guardaQuienRegistraLaEntradaYLaSalida() {
+		Usuario operador = new Usuario("op1", "Operador", "op1@sophys.co", "$2a$10$hash",
+				io.github.jmateus04.parqueadero.model.enums.Rol.OPERADOR, ENTRADA);
+		Puesto puesto = new Puesto("C-07", TipoPuesto.CUBIERTO);
+		Estadia estadia = new Estadia(vehiculo, puesto, tarifa, null, operador, ENTRADA);
+		assertEquals(true, estadia.estaAbierta());
+
+		estadia.cerrar(ENTRADA.plusMinutes(15), operador);
+
+		assertEquals(false, estadia.estaAbierta());
+		assertEquals(vehiculo, estadia.getVehiculo());
+		assertEquals(puesto, estadia.getPuesto());
+		assertEquals(tarifa, estadia.getTarifa());
+		assertEquals(null, estadia.getMensualidad());
+		assertEquals(ENTRADA, estadia.getEntrada());
+		assertEquals(ENTRADA.plusMinutes(15), estadia.getSalida());
+		assertEquals(operador, estadia.getUsuarioEntrada());
+		assertEquals(operador, estadia.getUsuarioSalida());
+	}
+
+	@Test
+	void laSalidaNoPuedeSerAntesDeLaEntrada() {
+		Estadia estadia = new Estadia(vehiculo, new Puesto("C-08", TipoPuesto.CUBIERTO), tarifa, null, null, ENTRADA);
+
+		assertThrows(IllegalArgumentException.class, () -> estadia.cerrar(ENTRADA.minusMinutes(1), null));
+	}
 }

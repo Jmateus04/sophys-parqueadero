@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Compilar, probar y analizar
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: parqueadero
+          POSTGRES_USER: parqueadero
+          POSTGRES_PASSWORD: parqueadero
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U parqueadero -d parqueadero"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+        with:
+          # SonarQube Cloud necesita el historial completo para saber qué código es nuevo
+          fetch-depth: 0
+
+      - name: Instalar Java 25
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Compilar y ejecutar las pruebas
+        run: ./mvnw --batch-mode clean verify
+
+      - name: Análisis estático en SonarQube Cloud
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: ./mvnw --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:sonar

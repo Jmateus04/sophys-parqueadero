@@ -6,6 +6,8 @@ Sistema web para la gestión de un parqueadero de **106 puestos** (84 cubiertos 
 ![Spring Boot 4](https://img.shields.io/badge/Spring_Boot-4.2-6DB33F?logo=springboot&logoColor=white)
 ![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-336791?logo=postgresql&logoColor=white)
 ![CI](https://github.com/Jmateus04/sophys-parqueadero/actions/workflows/ci.yml/badge.svg)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=Jmateus04_sophys-parqueadero&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Jmateus04_sophys-parqueadero)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Jmateus04_sophys-parqueadero&metric=coverage)](https://sonarcloud.io/summary/new_code?id=Jmateus04_sophys-parqueadero)
 
 > Proyecto de **Programación 2** (Universidad El Bosque, 2023) · versión 2026, con Git, pruebas automatizadas y documentación desde el primer commit.
 
@@ -51,8 +53,10 @@ docker compose up -d     # PostgreSQL en el puerto 5434
 ./mvnw verify
 ```
 
-Corre las pruebas unitarias de las reglas de negocio y las de integración contra PostgreSQL (necesitan `docker compose up -d`). GitHub Actions las ejecuta en cada pull request.
+Corre las pruebas unitarias de las reglas de negocio y las de integración contra PostgreSQL (necesitan `docker compose up -d`). JaCoCo deja el reporte de cobertura en `target/site/jacoco/index.html`.
+
+En cada pull request, GitHub Actions compila, corre las pruebas y envía el análisis a [SonarQube Cloud](https://sonarcloud.io/summary/new_code?id=Jmateus04_sophys-parqueadero), que revisa errores, vulnerabilidades, duplicación y cobertura.
 
 ## Stack
 
-Java 25 · Spring Boot 4.2 (Web MVC, Data JPA, Validation) · PostgreSQL 18 · Flyway · JUnit 5 · Docker Compose · GitHub Actions
+Java 25 · Spring Boot 4.2 (Web MVC, Data JPA, Validation) · PostgreSQL 18 · Flyway · JUnit 5 · JaCoCo · Docker Compose · GitHub Actions · SonarQube Cloud
